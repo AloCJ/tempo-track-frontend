@@ -7,13 +7,15 @@ const LoginForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     const email = e.target.email.value;
     const password = e.target.password.value;
 
     try {
-      setError(""); 
+      setError("");
+      await login({ email, password });
     } catch (err) {
-      setError(err.message); 
+      setError(err.message);
     }
   };
 

@@ -30,6 +30,7 @@ export async function createEmployee(data, file, embedding) {
   form.append("matricula", data.matricula);
   form.append("phone", data.phone);
   form.append("facial_vector", JSON.stringify(embedding));
+  form.append("active", "true");
   
   if (file) form.append("file", file); 
 
@@ -51,6 +52,7 @@ export async function updateEmployee(id, data, file, embedding) {
   form.append("matricula", data.matricula);
   form.append("phone", data.phone);
   form.append("facial_vector", JSON.stringify(embedding));
+  form.append("active", "true");
 
   if (file) form.append("file", file);
 
